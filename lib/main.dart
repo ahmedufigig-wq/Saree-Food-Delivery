@@ -2715,6 +2715,31 @@ class OrderTrackingPage extends StatelessWidget {
 
 /// Fetch a real road-following route from the public OSRM routing service.
 /// The map falls back to a straight segment if routing is temporarily unavailable.
+Future<int?> _fetchRoadEtaMinutes(LatLng origin, LatLng destination) async {
+  final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
+  try {
+    final uri = Uri.parse(
+      'https://router.project-osrm.org/route/v1/driving/'
+      '${origin.longitude},${origin.latitude};${destination.longitude},${destination.latitude}'
+      '?overview=false',
+    );
+    final request = await client.getUrl(uri).timeout(const Duration(seconds: 10));
+    request.headers.set(HttpHeaders.userAgentHeader, 'SareeFoodDelivery/1.2');
+    final response = await request.close().timeout(const Duration(seconds: 12));
+    if (response.statusCode != HttpStatus.ok) return null;
+    final payload = jsonDecode(await response.transform(utf8.decoder).join()) as Map<String, dynamic>;
+    final routes = payload['routes'] as List? ?? const [];
+    if (routes.isEmpty) return null;
+    final seconds = (routes.first as Map)['duration'];
+    if (seconds is! num || seconds <= 0) return null;
+    return (seconds / 60).ceil();
+  } catch (_) {
+    return null;
+  } finally {
+    client.close(force: true);
+  }
+}
+
 Future<List<LatLng>> _fetchRoadRoute(LatLng origin, LatLng destination) async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 8);
   try {
@@ -2738,7 +2763,8 @@ Future<List<LatLng>> _fetchRoadRoute(LatLng origin, LatLng destination) async {
     if (points.length < 2) throw const FormatException('Incomplete road route');
     return points;
   } catch (_) {
-    return [origin, destination];
+    // Never draw a misleading straight line when road routing is unavailable.
+    return const [];
   } finally {
     client.close(force: true);
   }
@@ -2786,7 +2812,25 @@ class CourierLiveMap extends StatelessWidget {
                 ],
               ),
             )),
-        const Padding(padding: EdgeInsets.fromLTRB(12, 8, 12, 0), child: Text('الخط الأزرق يوضح الاتجاه المباشر بين المندوب وعنوانك، وليس توجيهاً انعطافياً على الطرق.', style: TextStyle(fontSize: 11, color: Color(0xFF536B61)))),
+        if (destination != null)
+          FutureBuilder<int?>(
+            future: _fetchRoadEtaMinutes(point, destination),
+            builder: (context, etaSnap) => Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Row(children: [
+                const Icon(Icons.schedule_rounded, color: Color(0xFF047857), size: 20),
+                const SizedBox(width: 8),
+                Expanded(child: Text(
+                  etaSnap.data != null
+                    ? 'الوقت المتوقع لوصول المندوب: حوالي ${etaSnap.data} دقيقة'
+                    : 'جارٍ حساب وقت وصول المندوب من مسار الشوارع...',
+                  style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF123B2F)),
+                )),
+              ]),
+            ),
+          ),
+        if (destination != null)
+          const Padding(padding: EdgeInsets.fromLTRB(12, 4, 12, 0), child: Text('المسار الأزرق يظهر على الطرق الفعلية عند توفر بيانات التوجيه؛ لن يُستبدل بخط مستقيم مضلل.', style: TextStyle(fontSize: 11, color: Color(0xFF536B61)))),
         Padding(padding: const EdgeInsets.all(10), child: Text('آخر تحديث: ${row['updated_at'] ?? ''}', style: const TextStyle(fontSize: 11, color: Color(0xFF536B61)))),
       ]));
     },
@@ -4498,6 +4542,22 @@ class _CourierPortalState extends State<CourierPortal> {
             ],
           ),
         ))),
+        if (_lastPosition != null)
+          FutureBuilder<int?>(
+            future: _fetchRoadEtaMinutes(
+              LatLng(_lastPosition!.latitude, _lastPosition!.longitude),
+              LatLng(lat, lng),
+            ),
+            builder: (context, etaSnap) => Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Text(
+                etaSnap.data != null
+                  ? 'الوقت التقديري للوصول إلى العميل: حوالي ${etaSnap.data} دقيقة'
+                  : 'جارٍ حساب مدة الطريق إلى العميل...',
+                style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF123B2F)),
+              ),
+            ),
+          ),
         if (_lastPosition == null) const Padding(padding: EdgeInsets.all(8), child: Text('فعّل مشاركة الموقع ليظهر خط الطريق الأزرق من موقعك إلى العميل داخل التطبيق.')),
       ])) else const Padding(padding: EdgeInsets.all(12), child: Text('لم يرسل العميل موقعًا جغرافيًا؛ استخدم عنوان التوصيل ورقم الهاتف للتواصل معه.')),
     ]);
