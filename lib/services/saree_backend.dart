@@ -68,6 +68,11 @@ class SareeBackend {
         value.contains('rls')) {
       return 'ليست لديك صلاحية لتنفيذ هذا الإجراء. تحقق من نوع حسابك واعتماده.';
     }
+    if (value.contains('profiles_phone_role_key') ||
+        value.contains('profiles_phone_key') ||
+        value.contains('duplicate key') && value.contains('phone')) {
+      return 'رقم الهاتف مستخدم بالفعل لهذا النوع من الحسابات. استخدم رقماً آخر أو سجّل الدخول إلى الحساب الموجود.';
+    }
     if (value.contains('duplicate key') || value.contains('already exists')) {
       return 'هذه البيانات مسجلة من قبل.';
     }
