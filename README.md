@@ -16,6 +16,10 @@
 3. أضف أسرار المستودع `SUPABASE_URL` و`SUPABASE_ANON_KEY` من GitHub → Settings → Secrets and variables → Actions.
 4. اتبع [دليل إعداد Supabase](docs/SUPABASE_SETUP.md).
 
+## لوحة الإدارة
+- تُفتح لوحة الإدارة فقط للبريد المحدد في `lib/config/platform_admin.dart` وفي دالة `public.platform_admin_email()` داخل `supabase/migrations/20261225000100_platform_admin_console.sql`. عدّل القيمة في الموضعين قبل تطبيق الملف.
+- المطاعم وأصحابها يبقون «بانتظار اعتماد الإدارة» حتى يعتمدهم المدير من تبويب الحسابات، ويمكن للمدير إيقاف أي حساب مؤقتًا أو إعادة تفعيله، وحذف المطعم إن لم يكن له طلبات.
+
 ## بناء APK
 يعمل سير العمل تلقائيًا عند push إلى `main)، أو يدويًا من GitHub Actions. لن ينشئ APK إذا لم تكن أسرار Supabase موجودة؛ وذلك لمنع تسليم تطبيق غير مربوط بالخادم.
 

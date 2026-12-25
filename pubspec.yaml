@@ -32,6 +32,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/fonts/
+    - assets/brand/
   fonts:
     - family: SareeArabic
       fonts:
@@ -39,6 +40,12 @@ flutter:
           weight: 400
         - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
           weight: 700
+    - family: SareeHeading
+      fonts:
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Tajawal-ExtraBold.ttf
+          weight: 800
 
 dev_dependencies:
   flutter_lints: ^6.0.0

@@ -19,6 +19,7 @@ import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart
 import 'package:google_mlkit_face_detection/google_mlkit_face_detection.dart';
 
 import 'services/saree_backend.dart';
+import 'config/platform_admin.dart';
 import 'theme/saree_design_system.dart';
 import 'features/cart/cart_controller.dart';
 import 'services/thermal_printer_service.dart';
@@ -159,7 +160,7 @@ Future<void> showRestaurantSignOutOptions(BuildContext context) async {
         TextButton(onPressed: () => Navigator.pop(dialogContext, 'local'), child: const Text('خروج من هذا الجهاز')),
         TextButton(onPressed: () => Navigator.pop(dialogContext, 'global'), child: const Text('خروج من جميع الأجهزة')),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF065F46)),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF2F5A1C)),
           onPressed: () => Navigator.pop(dialogContext, 'close'),
           child: const Text('إغلاق الحساب نهائياً'),
         ),
@@ -179,7 +180,7 @@ Future<void> showRestaurantSignOutOptions(BuildContext context) async {
       actions: [
         TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('تراجع')),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF065F46)),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFF2F5A1C)),
           onPressed: () => Navigator.pop(dialogContext, true),
           child: const Text('نعم، أغلق الحساب'),
         ),
@@ -229,9 +230,9 @@ class SareeFoodBackdrop extends StatelessWidget {
         ),
       )),
       Positioned(top: 115, right: 12, child: Opacity(opacity: isDark ? .035 : .055, child: const Icon(Icons.lunch_dining_rounded, size: 112, color: Color(0xFFFFD60A)))),
-      Positioned(top: 330, left: -18, child: Opacity(opacity: isDark ? .025 : .045, child: const Icon(Icons.local_pizza_rounded, size: 145, color: Color(0xFF047857)))),
+      Positioned(top: 330, left: -18, child: Opacity(opacity: isDark ? .025 : .045, child: const Icon(Icons.local_pizza_rounded, size: 145, color: Color(0xFF4E8A2B)))),
       Positioned(bottom: 125, right: -15, child: Opacity(opacity: isDark ? .03 : .05, child: const Icon(Icons.ramen_dining_rounded, size: 132, color: Color(0xFFFFD60A)))),
-      Positioned(bottom: 18, left: 75, child: Opacity(opacity: isDark ? .025 : .04, child: const Icon(Icons.local_cafe_rounded, size: 92, color: Color(0xFF047857)))),
+      Positioned(bottom: 18, left: 75, child: Opacity(opacity: isDark ? .025 : .04, child: const Icon(Icons.local_cafe_rounded, size: 92, color: Color(0xFF4E8A2B)))),
       Positioned.fill(child: child),
     ]);
   }
@@ -283,7 +284,7 @@ class _RotatingFoodImageState extends State<RotatingFoodImage> {
     if (photos.isEmpty) {
       return ColoredBox(
         color: const Color(0xFFFFF8E7),
-        child: Center(child: Icon(widget.fallbackIcon, size: 36, color: const Color(0xFF047857))),
+        child: Center(child: Icon(widget.fallbackIcon, size: 36, color: const Color(0xFF4E8A2B))),
       );
     }
     final index = _index % photos.length;
@@ -297,7 +298,7 @@ class _RotatingFoodImageState extends State<RotatingFoodImage> {
         height: double.infinity,
         errorBuilder: (_, __, ___) => ColoredBox(
           color: const Color(0xFFFFF8E7),
-          child: Center(child: Icon(widget.fallbackIcon, size: 36, color: const Color(0xFF047857))),
+          child: Center(child: Icon(widget.fallbackIcon, size: 36, color: const Color(0xFF4E8A2B))),
         ),
       ),
     );
@@ -362,7 +363,7 @@ class _FoodPhotoBannerState extends State<FoodPhotoBanner> {
             width: double.infinity,
             height: double.infinity,
             errorBuilder: (context, error, stack) => const ColoredBox(
-              color: Color(0xFF065F46),
+              color: Color(0xFF2F5A1C),
               child: Center(child: Icon(Icons.restaurant_menu_rounded, size: 54, color: Color(0xFFFFD60A))),
             ),
           ),
@@ -372,7 +373,7 @@ class _FoodPhotoBannerState extends State<FoodPhotoBanner> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x22000000), Color(0xE6000000)],
+              colors: [Color(0x224E8A2B), Color(0xEE0B0F08)],
               stops: [0.08, 1],
             ),
           ),
@@ -384,7 +385,7 @@ class _FoodPhotoBannerState extends State<FoodPhotoBanner> {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               Text(widget.title, style: const TextStyle(
-                color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900,
+                color: Colors.white, fontFamily: 'SareeHeading', fontSize: 25, fontWeight: FontWeight.w800,
                 shadows: [Shadow(color: Colors.black87, blurRadius: 8)],
               )),
               const SizedBox(height: 5),
@@ -462,14 +463,14 @@ class _BrandSplashGateState extends State<BrandSplashGate>
       ? const SareeGate(key: ValueKey('app'))
       : Scaffold(
           key: const ValueKey('splash'),
-          backgroundColor: const Color(0xFF047857),
+          backgroundColor: const Color(0xFF4E8A2B),
           body: SizedBox.expand(
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
-                  colors: [Color(0xFF047857), Color(0xFF047857), Color(0xFF123B2F)],
+                  colors: [Color(0xFF4E8A2B), Color(0xFF2F5A1C), Color(0xFF0B0F08)],
                   stops: [0, .62, 1],
                 ),
               ),
@@ -494,25 +495,11 @@ class _BrandSplashGateState extends State<BrandSplashGate>
                                   ),
                                 ),
                               ),
-                              Icon(
-                                Icons.motorcycle_rounded,
-                                size: bikeWidth * .70,
-                                color: const Color(0xFFFFD60A),
-                                shadows: const [
-                                  Shadow(color: Color(0x55000000), blurRadius: 16, offset: Offset(0, 8)),
-                                ],
-                              ),
-                              Positioned(
-                                bottom: bikeWidth * .02,
-                                child: Text(
-                                  'سريع',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: bikeWidth * .105,
-                                    fontWeight: FontWeight.w900,
-                                    shadows: const [Shadow(color: Color(0x55000000), blurRadius: 8)],
-                                  ),
-                                ),
+                              Image.asset(
+                                'assets/brand/saree_logo.png',
+                                width: bikeWidth * .92,
+                                fit: BoxFit.contain,
+                                filterQuality: FilterQuality.high,
                               ),
                             ],
                           ),
@@ -529,8 +516,9 @@ class _BrandSplashGateState extends State<BrandSplashGate>
                                 'سريع',
                                 style: TextStyle(
                                   color: Colors.white,
+                                  fontFamily: 'SareeHeading',
                                   fontSize: 46,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w800,
                                   letterSpacing: 1,
                                 ),
                               ),
@@ -618,7 +606,13 @@ class SareeGate extends StatelessWidget {
             }
             if (approval != 'approved' && role != 'admin') return PendingApprovalPage(status: approval, note: profile.data?['approval_note']?.toString());
             if (role == 'restaurant_owner') return const RestaurantPortal();
-            if (role == 'admin') return const AdminPortal();
+            if (role == 'admin') {
+              final email = Supabase.instance.client.auth.currentUser?.email;
+              if (!isPlatformAdminEmail(email)) {
+                return const ErrorPage(message: 'هذا الحساب غير مصرّح له بدخول لوحة الإدارة.');
+              }
+              return const AdminPortal();
+            }
             return const CustomerHome();
           },
         );
@@ -689,7 +683,7 @@ class _WalletPageState extends State<WalletPage> {
         if(snap.hasError) return Text('تعذر تحميل الرصيد: ${SareeBackend.arabicError(snap.error)}');
         if(!snap.hasData) return const LinearProgressIndicator();
         final amount=(snap.data!['balance_yer'] as num?)?.toInt() ?? 0;
-        return Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF047857),Color(0xFFFFD60A)]),borderRadius:BorderRadius.circular(22)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+        return Container(padding:const EdgeInsets.all(22),decoration:BoxDecoration(gradient:const LinearGradient(colors:[Color(0xFF4E8A2B),Color(0xFFFFD60A)]),borderRadius:BorderRadius.circular(22)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
           const Text('الرصيد الحالي',style:TextStyle(color:Colors.white70)),
           const SizedBox(height:8),
           Text('$amount ريال يمني'.replaceFirst('$amount', amount.toString()),style:const TextStyle(color:Colors.white,fontSize:28,fontWeight:FontWeight.w900)),
@@ -721,7 +715,7 @@ class SetupRequiredPage extends StatelessWidget {
     body: Center(child: Padding(
       padding: EdgeInsets.all(28),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Icon(Icons.cloud_off, size: 64, color: const Color(0xFF047857)),
+        Icon(Icons.cloud_off, size: 64, color: const Color(0xFF4E8A2B)),
         SizedBox(height: 16),
         Text('سريع يحتاج إلى ربط الخادم', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
         SizedBox(height: 8),
@@ -1171,7 +1165,7 @@ class CustomerOffersPage extends StatelessWidget {
           final min = (promotion['minimum_order_yer'] as num? ?? 0).toInt();
           return Card(clipBehavior: Clip.antiAlias, child: Container(
             padding: const EdgeInsets.all(16),
-            decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF047857), Color(0xFF065F46)])),
+            decoration: const BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF4E8A2B), Color(0xFF2F5A1C)])),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (photos.isNotEmpty) ...[MealPhotoGallery(urls: photos), const SizedBox(height: 12)],
               Text(promotion['title']?.toString() ?? 'عرض خاص', style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w900)),
@@ -1302,7 +1296,7 @@ class CustomerHome extends StatelessWidget {
           IconButton(tooltip: 'البحث', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CustomerSearchPage())), icon: const Icon(Icons.search_rounded)),
           Stack(children: [
             IconButton(tooltip: 'السلة', onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CartPage())), icon: const Icon(Icons.shopping_bag_outlined)),
-            if (cart.count > 0) Positioned(right: 5, top: 4, child: CircleAvatar(radius: 9, backgroundColor: const Color(0xFF047857), child: Text(cart.count.toString(), style: const TextStyle(fontSize: 10, color: Colors.white)))),
+            if (cart.count > 0) Positioned(right: 5, top: 4, child: CircleAvatar(radius: 9, backgroundColor: const Color(0xFF4E8A2B), child: Text(cart.count.toString(), style: const TextStyle(fontSize: 10, color: Colors.white)))),
           ]),
           PopupMenuButton<String>(
             tooltip: 'القائمة',
@@ -1343,7 +1337,7 @@ class CustomerHome extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.cloud_off_rounded, size: 54, color: Color(0xFF047857)),
+                  const Icon(Icons.cloud_off_rounded, size: 54, color: Color(0xFF4E8A2B)),
                   const SizedBox(height: 12),
                   const Text('لم نتمكن من تحميل المطاعم', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
                   const SizedBox(height: 6),
@@ -1375,7 +1369,7 @@ class CustomerHome extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 14),
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE8E1CE))),
                   child: const Row(children: [
-                    Icon(Icons.search_rounded, color: Color(0xFF047857)),
+                    Icon(Icons.search_rounded, color: Color(0xFF4E8A2B)),
                     SizedBox(width: 10),
                     Expanded(child: Text('ابحث عن مطعمك أو وجبتك المفضلة', style: TextStyle(color: Color(0xFF647A70)))),
                     Icon(Icons.tune_rounded, color: Color(0xFF647A70), size: 20),
@@ -1383,7 +1377,7 @@ class CustomerHome extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text('تصفح حسب النوع', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+              const Text('تصفح حسب النوع', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
               const SizedBox(height: 10),
               SizedBox(
                 height: 94,
@@ -1410,7 +1404,7 @@ class CustomerHome extends StatelessWidget {
                     const SizedBox(height: 9),
                     SizedBox(height: 148, child: ListView(scrollDirection: Axis.horizontal, children: promos.map((promo) => Container(
                       width: 286, margin: const EdgeInsetsDirectional.only(end: 10), padding: const EdgeInsets.all(15),
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), gradient: const LinearGradient(colors: [Color(0xFF047857), Color(0xFF047857)])),
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), gradient: const LinearGradient(colors: [Color(0xFF4E8A2B), Color(0xFF4E8A2B)])),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(promo['title']?.toString() ?? 'عرض خاص', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 17)),
                         const SizedBox(height: 3),
@@ -1425,7 +1419,7 @@ class CustomerHome extends StatelessWidget {
                   ]);
                 },
               ),
-              const Text('أصناف من المطاعم', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+              const Text('أصناف من المطاعم', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
               const SizedBox(height: 8),
               FutureBuilder<List<Map<String, dynamic>>>(
                 future: SareeBackend.featuredMenuItems(),
@@ -1473,18 +1467,18 @@ class CustomerHome extends StatelessWidget {
                                         fit: BoxFit.cover,
                                         errorBuilder: (_, __, ___) => const ColoredBox(
                                           color: Color(0xFFE8E1CE),
-                                          child: Icon(Icons.restaurant_menu_rounded, size: 38, color: Color(0xFF047857)),
+                                          child: Icon(Icons.restaurant_menu_rounded, size: 38, color: Color(0xFF4E8A2B)),
                                         ),
                                       ),
                                     ),
                                   ),
                                   const SizedBox(height: 7),
                                   Text(item['name']?.toString() ?? 'صنف', maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Color(0xFF123B2F))),
+                                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Color(0xFF1F3A17))),
                                   Text(restaurantName, maxLines: 1, overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(fontSize: 11, color: Color(0xFF647A70))),
                                   const Spacer(),
-                                  Text('$price ريال', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF047857), fontSize: 15)),
+                                  Text('$price ريال', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF4E8A2B), fontSize: 15)),
                                   const SizedBox(height: 6),
                                   Row(children: [
                                     Expanded(child: FilledButton(
@@ -1499,7 +1493,7 @@ class CustomerHome extends StatelessWidget {
                                     const SizedBox(width: 6),
                                     Expanded(child: OutlinedButton.icon(
                                       style: OutlinedButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 4),
-                                        foregroundColor: const Color(0xFF047857), side: const BorderSide(color: Color(0xFF047857)),
+                                        foregroundColor: const Color(0xFF4E8A2B), side: const BorderSide(color: Color(0xFF4E8A2B)),
                                         textStyle: const TextStyle(fontSize: 10, fontWeight: FontWeight.w800)),
                                       onPressed: restaurantId.isEmpty || item['is_available'] == false ? null : () {
                                         context.read<CartController>().add(item, restaurantId, price: price);
@@ -1521,17 +1515,17 @@ class CustomerHome extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               const Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('المطاعم المتاحة', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
-                Icon(Icons.tune_rounded, color: Color(0xFF047857)),
+                Text('المطاعم المتاحة', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
+                Icon(Icons.tune_rounded, color: Color(0xFF4E8A2B)),
               ]),
               const SizedBox(height: 10),
               if (restaurants.isEmpty)
                 const Card(child: Padding(
                   padding: EdgeInsets.all(22),
                   child: Column(children: [
-                    Icon(Icons.restaurant_menu_rounded, size: 46, color: Color(0xFF047857)),
+                    Icon(Icons.restaurant_menu_rounded, size: 46, color: Color(0xFF4E8A2B)),
                     SizedBox(height: 10),
-                    Text('لا توجد مطاعم مفعّلة حاليًا', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF123B2F))),
+                    Text('لا توجد مطاعم مفعّلة حاليًا', style: TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1F3A17))),
                     SizedBox(height: 5),
                     Text('ستظهر المطاعم هنا بعد إضافتها واعتمادها من الإدارة.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF536B61))),
                   ]),
@@ -1570,7 +1564,7 @@ class CustomerHome extends StatelessWidget {
                           Text(r['description']?.toString() ?? 'وجبات شهية بانتظارك', maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFDCE9DE), fontSize: 12)),
                           const SizedBox(height: 8),
                           Row(children: [
-                            const Icon(Icons.delivery_dining_rounded, size: 16, color: Color(0xFF047857)),
+                            const Icon(Icons.delivery_dining_rounded, size: 16, color: Color(0xFF4E8A2B)),
                             const SizedBox(width: 4),
                             Text('رسوم التوصيل: ${r['delivery_fee_yer'] ?? '—'} ريال', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white)),
                           ]),
@@ -1652,7 +1646,7 @@ class _FoodCategoryShortcut extends StatelessWidget {
                   color: const Color(0xFFE5F3EA),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, color: const Color(0xFF047857), size: 23),
+                child: Icon(icon, color: const Color(0xFF4E8A2B), size: 23),
               ),
               const SizedBox(height: 5),
               Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -1831,7 +1825,7 @@ class _CustomerAccountPageState extends State<CustomerAccountPage> {
                   key: _formKey,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     const Row(children: [
-                      CircleAvatar(radius: 25, backgroundColor: Color(0xFFE5F3EA), child: Icon(Icons.person_rounded, color: Color(0xFF047857), size: 28)),
+                      CircleAvatar(radius: 25, backgroundColor: Color(0xFFE5F3EA), child: Icon(Icons.person_rounded, color: Color(0xFF4E8A2B), size: 28)),
                       SizedBox(width: 12),
                       Expanded(child: Text('البيانات الشخصية', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900))),
                     ]),
@@ -1883,7 +1877,7 @@ class _CustomerAccountPageState extends State<CustomerAccountPage> {
             if (rows.isEmpty) return const Card(child: Padding(
               padding: EdgeInsets.all(22),
               child: Column(children: [
-                Icon(Icons.location_off_outlined, size: 38, color: Color(0xFF047857)),
+                Icon(Icons.location_off_outlined, size: 38, color: Color(0xFF4E8A2B)),
                 SizedBox(height: 8),
                 Text('لم تحفظ عنوان توصيل بعد', style: TextStyle(fontWeight: FontWeight.w800)),
                 Text('أضف عنوان المنزل أو العمل لتسهيل طلباتك القادمة.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF536B61))),
@@ -1893,7 +1887,7 @@ class _CustomerAccountPageState extends State<CustomerAccountPage> {
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: const Color(0xFFE5F3EA),
-                  child: Icon(row['label'] == 'العمل' ? Icons.work_outline : Icons.home_outlined, color: const Color(0xFF047857)),
+                  child: Icon(row['label'] == 'العمل' ? Icons.work_outline : Icons.home_outlined, color: const Color(0xFF4E8A2B)),
                 ),
                 title: Row(children: [
                   Flexible(child: Text(row['label']?.toString() ?? 'عنوان', style: const TextStyle(fontWeight: FontWeight.w800))),
@@ -1948,7 +1942,7 @@ class RestaurantMenuPage extends StatelessWidget {
                 if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('تعذر تحديث المفضلة: $e')));
               }
             },
-            icon: Icon(snap.data == true ? Icons.favorite : Icons.favorite_border, color: const Color(0xFF047857)),
+            icon: Icon(snap.data == true ? Icons.favorite : Icons.favorite_border, color: const Color(0xFF4E8A2B)),
           ),
         ),
       ],
@@ -1982,8 +1976,8 @@ class RestaurantMenuPage extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(22),
             child: SizedBox(height: 174, width: double.infinity, child: Stack(fit: StackFit.expand, children: [
-              if (coverUrl.isNotEmpty) Image.network(coverUrl, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const DecoratedBox(decoration: BoxDecoration(color: Color(0xFF123B2F)))),
-              if (coverUrl.isEmpty) const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF123B2F), Color(0xFF064E3B)]))),
+              if (coverUrl.isNotEmpty) Image.network(coverUrl, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const DecoratedBox(decoration: BoxDecoration(color: Color(0xFF1F3A17)))),
+              if (coverUrl.isEmpty) const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF1F3A17), Color(0xFF1F3A17)]))),
               const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.center, end: Alignment.bottomCenter, colors: [Colors.transparent, Color(0xE6000000)]))),
               Padding(padding: const EdgeInsets.all(18), child: Row(children: [
                 const Icon(Icons.restaurant_menu_rounded, color: Color(0xFFFFD60A), size: 32),
@@ -2047,7 +2041,7 @@ class RestaurantMenuPage extends StatelessWidget {
           ...orderedCategories.expand((category) => [
             Padding(
               padding: const EdgeInsets.fromLTRB(2, 12, 2, 8),
-              child: Text(category, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+              child: Text(category, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
             ),
             ...grouped[category]!.map((item) {
               final available = item['is_available'] == true && (item['price_yer'] as num? ?? 0) > 0;
@@ -2076,12 +2070,12 @@ class RestaurantMenuPage extends StatelessWidget {
                           const Text('السعر والتوفر يحددهما المطعم', style: TextStyle(color: Color(0xFF536B61), fontWeight: FontWeight.w900, fontSize: 12))
                         else if (_activeItemPromotion(item) != null)
                           Row(children: [
-                            Text('${_effectiveItemPrice(item)} ريال يمني', style: const TextStyle(color: Color(0xFF047857), fontWeight: FontWeight.w900, fontSize: 12)),
+                            Text('${_effectiveItemPrice(item)} ريال يمني', style: const TextStyle(color: Color(0xFF4E8A2B), fontWeight: FontWeight.w900, fontSize: 12)),
                             const SizedBox(width: 7),
                             Text('${item['price_yer']} ريال', style: const TextStyle(color: Color(0xFF647A70), fontSize: 11, decoration: TextDecoration.lineThrough)),
                           ])
                         else
-                          Text('${item['price_yer']} ريال يمني', style: const TextStyle(color: Color(0xFF047857), fontWeight: FontWeight.w900, fontSize: 12)),
+                          Text('${item['price_yer']} ريال يمني', style: const TextStyle(color: Color(0xFF4E8A2B), fontWeight: FontWeight.w900, fontSize: 12)),
                       ])),
                       Icon(available ? Icons.chevron_left_rounded : Icons.info_outline_rounded, color: const Color(0xFF647A70)),
                     ]),
@@ -2168,7 +2162,7 @@ class _MealPhotoGalleryState extends State<MealPhotoGallery> {
                 errorBuilder: (context, error, stack) => const ColoredBox(
                   color: Color(0xFFFFF8E7),
                   child: Center(
-                    child: Icon(Icons.restaurant_rounded, size: 90, color: Color(0xFF047857)),
+                    child: Icon(Icons.restaurant_rounded, size: 90, color: Color(0xFF4E8A2B)),
                   ),
                 ),
               ),
@@ -2193,7 +2187,7 @@ class _MealPhotoGalleryState extends State<MealPhotoGallery> {
                   width: selected ? 20 : 7,
                   height: 7,
                   decoration: BoxDecoration(
-                    color: selected ? const Color(0xFF047857) : const Color(0xFF647A70),
+                    color: selected ? const Color(0xFF4E8A2B) : const Color(0xFF647A70),
                     borderRadius: BorderRadius.circular(8),
                   ),
                 ),
@@ -2232,7 +2226,7 @@ class MealDetailsPage extends StatelessWidget {
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('السعر', style: TextStyle(fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .7))), 
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(available ? '$salePrice ريال يمني' : 'يُحدد من المطعم', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF047857))), 
+              Text(available ? '$salePrice ريال يمني' : 'يُحدد من المطعم', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF4E8A2B))), 
               if (available && itemPromotion != null)
                 Text('${item['price_yer']} ريال قبل الخصم', style: const TextStyle(fontSize: 12, color: Color(0xFF647A70), decoration: TextDecoration.lineThrough)),
             ]),
@@ -2280,7 +2274,7 @@ class CartPage extends StatelessWidget {
                         color: const Color(0xFFE5F3EA),
                         borderRadius: BorderRadius.circular(34),
                       ),
-                      child: const Icon(Icons.shopping_bag_outlined, size: 58, color: Color(0xFF047857)),
+                      child: const Icon(Icons.shopping_bag_outlined, size: 58, color: Color(0xFF4E8A2B)),
                     ),
                     const SizedBox(height: 18),
                     const Text('سلتك فارغة حالياً', style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
@@ -2319,7 +2313,7 @@ class CartPage extends StatelessWidget {
                                   color: const Color(0xFFE5F3EA),
                                   borderRadius: BorderRadius.circular(14),
                                 ),
-                                child: const Icon(Icons.restaurant_rounded, color: Color(0xFF047857)),
+                                child: const Icon(Icons.restaurant_rounded, color: Color(0xFF4E8A2B)),
                               ),
                               const SizedBox(width: 11),
                               Expanded(
@@ -2330,7 +2324,7 @@ class CartPage extends StatelessWidget {
                                       style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14)),
                                     const SizedBox(height: 4),
                                     Text('${item.total} ريال يمني',
-                                      style: const TextStyle(color: Color(0xFF047857), fontWeight: FontWeight.w900)),
+                                      style: const TextStyle(color: Color(0xFF4E8A2B), fontWeight: FontWeight.w900)),
                                   ],
                                 ),
                               ),
@@ -2665,7 +2659,7 @@ class OrderTrackingPage extends StatelessWidget {
         return ListView(padding: const EdgeInsets.all(18), children: [
           Container(
             padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(color: const Color(0xFF123B2F), borderRadius: BorderRadius.circular(22)),
+            decoration: BoxDecoration(color: const Color(0xFF1F3A17), borderRadius: BorderRadius.circular(22)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('حالة طلبك الآن', style: TextStyle(color: Colors.white70)),
               const SizedBox(height: 8),
@@ -2682,9 +2676,9 @@ class OrderTrackingPage extends StatelessWidget {
             return ListTile(
               leading: CircleAvatar(
                 backgroundColor: active ? const Color(0xFFE5F3EA) : const Color(0xFFE8E1CE),
-                child: Icon(done ? Icons.check_rounded : entry.value.$3, color: active ? const Color(0xFF047857) : const Color(0xFF647A70)),
+                child: Icon(done ? Icons.check_rounded : entry.value.$3, color: active ? const Color(0xFF4E8A2B) : const Color(0xFF647A70)),
               ),
-              title: Text(entry.value.$2, style: TextStyle(fontWeight: active ? FontWeight.w900 : FontWeight.w500, color: active ? const Color(0xFF123B2F) : const Color(0xFF647A70))),
+              title: Text(entry.value.$2, style: TextStyle(fontWeight: active ? FontWeight.w900 : FontWeight.w500, color: active ? const Color(0xFF1F3A17) : const Color(0xFF647A70))),
             );
           }),
           Card(child: ListTile(leading: const Icon(Icons.location_on_rounded), title: const Text('عنوان التوصيل'), subtitle: Text(current['delivery_address']?.toString() ?? ''))),
@@ -2794,7 +2788,7 @@ class CourierLiveMap extends StatelessWidget {
               options: MapOptions(initialCenter: center, initialZoom: 15),
               children: [
                 TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.saree.delivery.saree'),
-                MarkerLayer(markers: [Marker(point: point, width: 52, height: 52, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF047857), size: 44))]),
+                MarkerLayer(markers: [Marker(point: point, width: 52, height: 52, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF4E8A2B), size: 44))]),
               ],
             )
           : FutureBuilder<List<LatLng>>(
@@ -2806,7 +2800,7 @@ class CourierLiveMap extends StatelessWidget {
                   TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.saree.delivery.saree'),
                   if (routeSnap.hasData) PolylineLayer(polylines: [Polyline(points: routeSnap.data!, strokeWidth: 5, color: Colors.blueAccent)]),
                   MarkerLayer(markers: [
-                    Marker(point: point, width: 52, height: 52, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF047857), size: 44)),
+                    Marker(point: point, width: 52, height: 52, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF4E8A2B), size: 44)),
                     if (destination != null) Marker(point: destination, width: 48, height: 48, child: const Icon(Icons.location_pin, color: Colors.green, size: 44)),
                   ]),
                 ],
@@ -2818,13 +2812,13 @@ class CourierLiveMap extends StatelessWidget {
             builder: (context, etaSnap) => Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
               child: Row(children: [
-                const Icon(Icons.schedule_rounded, color: Color(0xFF047857), size: 20),
+                const Icon(Icons.schedule_rounded, color: Color(0xFF4E8A2B), size: 20),
                 const SizedBox(width: 8),
                 Expanded(child: Text(
                   etaSnap.data != null
                     ? 'الوقت المتوقع لوصول المندوب: حوالي ${etaSnap.data} دقيقة'
                     : 'جارٍ حساب وقت وصول المندوب من مسار الشوارع...',
-                  style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF123B2F)),
+                  style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1F3A17)),
                 )),
               ]),
             ),
@@ -3220,7 +3214,7 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
                 final status = !active ? 'موقوف' : available ? 'متاح الآن' : 'غير متصل أو لا يشارك موقعه';
                 final application = accepted.where((a) => a['courier_id']?.toString() == courier['courier_id']?.toString()).firstOrNull;
                 return Card(child: ExpansionTile(
-                  leading: CircleAvatar(backgroundColor: active ? const Color(0xFFFFF8E7) : const Color(0xFFE8E1CE), child: Icon(Icons.delivery_dining_rounded, color: active ? const Color(0xFF047857) : const Color(0xFF647A70))),
+                  leading: CircleAvatar(backgroundColor: active ? const Color(0xFFFFF8E7) : const Color(0xFFE8E1CE), child: Icon(Icons.delivery_dining_rounded, color: active ? const Color(0xFF4E8A2B) : const Color(0xFF647A70))),
                   title: Text(name, style: const TextStyle(fontWeight: FontWeight.w800)),
                   subtitle: Text('$phone • $status'),
                   trailing: active ? IconButton(tooltip: 'إزالة من الفريق', onPressed: _busy ? null : () => _removeCourier(restaurantId, courier), icon: const Icon(Icons.person_remove_alt_1_rounded, color: Colors.red)) : const Icon(Icons.pause_circle_outline_rounded, color: Color(0xFF647A70)),
@@ -3255,7 +3249,7 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
       margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFF065F46),
+        color: const Color(0xFF2F5A1C),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: ready ? const Color(0xFFFFD60A) : const Color(0xFFD5E3D8), width: ready ? 1.5 : 1),
       ),
@@ -3268,7 +3262,7 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
             visualDensity: VisualDensity.compact,
             label: Text('جاهز للاستلام', style: TextStyle(fontWeight: FontWeight.w800)),
             backgroundColor: Color(0xFFFFD60A),
-            labelStyle: TextStyle(color: Color(0xFF123B2F)),
+            labelStyle: TextStyle(color: Color(0xFF1F3A17)),
             side: BorderSide.none,
           ),
         ]),
@@ -3316,7 +3310,7 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
         Container(
           margin: const EdgeInsets.only(top: 8),
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-          decoration: BoxDecoration(color: const Color(0xFF064E3B), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: const Color(0xFF1F3A17), borderRadius: BorderRadius.circular(12)),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             const Text('الإجمالي المطلوب من العميل', style: TextStyle(fontWeight: FontWeight.w900, color: Colors.white)),
             Text('$total ريال يمني', style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFFFFD60A), fontSize: 16)),
@@ -3496,7 +3490,7 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
                 ? '${item['discount_value']}٪ خصم'
                 : '${item['discount_value']} ريال خصم';
             return Card(child: ListTile(
-              leading: CircleAvatar(backgroundColor: const Color(0xFFFFF8E7), child: Icon(Icons.local_offer_rounded, color: item['is_active'] == true ? const Color(0xFF047857) : const Color(0xFF647A70))),
+              leading: CircleAvatar(backgroundColor: const Color(0xFFFFF8E7), child: Icon(Icons.local_offer_rounded, color: item['is_active'] == true ? const Color(0xFF4E8A2B) : const Color(0xFF647A70))),
               title: Text(item['title']?.toString() ?? 'عرض'),
               subtitle: Text('$discount • ${_promotionItemNames(item)} • ${item['code'] == null || item['code'].toString().isEmpty ? 'بدون كود' : 'الكود: ${item['code']}'} • ${item['is_active'] == true ? 'نشط' : 'متوقف'}'),
               trailing: PopupMenuButton<String>(
@@ -3686,12 +3680,12 @@ class _RestaurantPortalState extends State<RestaurantPortal> {
           Padding(padding: const EdgeInsets.fromLTRB(12, 8, 12, 4), child: Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF123B2F), Color(0xFF064E3B)]),
+              gradient: const LinearGradient(begin: Alignment.topRight, end: Alignment.bottomLeft, colors: [Color(0xFF1F3A17), Color(0xFF1F3A17)]),
               borderRadius: BorderRadius.circular(22),
               boxShadow: const [BoxShadow(color: Color(0x1F171717), blurRadius: 16, offset: Offset(0, 7))],
             ),
             child: Row(children: [
-              Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFFFFD60A), borderRadius: BorderRadius.circular(15)), child: const Icon(Icons.storefront_rounded, color: Color(0xFF123B2F), size: 27)),
+              Container(width: 48, height: 48, decoration: BoxDecoration(color: const Color(0xFFFFD60A), borderRadius: BorderRadius.circular(15)), child: const Icon(Icons.storefront_rounded, color: Color(0xFF1F3A17), size: 27)),
               const SizedBox(width: 12),
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(restaurant['name'].toString(), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white)),
@@ -4094,8 +4088,8 @@ class _CourierRestaurantJoinPageState extends State<CourierRestaurantJoinPage> {
   };
 
   Color _statusColor(String value) => value == 'accepted'
-      ? const Color(0xFF16834A)
-      : value == 'rejected' ? const Color(0xFF047857) : const Color(0xFF9A7B00);
+      ? const Color(0xFF4E8A2B)
+      : value == 'rejected' ? const Color(0xFF4E8A2B) : const Color(0xFF9A7B00);
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -4105,7 +4099,7 @@ class _CourierRestaurantJoinPageState extends State<CourierRestaurantJoinPage> {
     ),
     body: ListView(padding: const EdgeInsets.all(14), children: [
       Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Row(children: [Icon(Icons.verified_user_outlined, color: Color(0xFF16834A)), SizedBox(width: 8), Expanded(child: Text('تم استلام مستندات هويتك', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)))]),
+        const Row(children: [Icon(Icons.verified_user_outlined, color: Color(0xFF4E8A2B)), SizedBox(width: 8), Expanded(child: Text('تم استلام مستندات هويتك', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17)))]),
         const SizedBox(height: 8),
         Text(widget.status == 'approved'
           ? 'اختر المطاعم التي ترغب في العمل معها. سيراجع كل مطعم طلبك وبياناتك.'
@@ -4376,7 +4370,7 @@ class _RestaurantBrandingTabState extends State<RestaurantBrandingTab> {
     const SizedBox(height: 16),
     ClipRRect(borderRadius: BorderRadius.circular(20), child: SizedBox(height: 190, width: double.infinity,
       child: _coverUrl == null || _coverUrl!.isEmpty
-        ? const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF123B2F), Color(0xFF064E3B)])), child: Center(child: Icon(Icons.wallpaper_rounded, size: 54, color: Color(0xFFFFD60A))))
+        ? const DecoratedBox(decoration: BoxDecoration(gradient: LinearGradient(colors: [Color(0xFF1F3A17), Color(0xFF1F3A17)])), child: Center(child: Icon(Icons.wallpaper_rounded, size: 54, color: Color(0xFFFFD60A))))
         : Image.network(_coverUrl!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Center(child: Icon(Icons.broken_image_outlined, size: 48))),
     )),
     const SizedBox(height: 14),
@@ -4536,7 +4530,7 @@ class _CourierPortalState extends State<CourierPortal> {
               TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.saree.delivery.saree'),
               if (routeSnap.hasData) PolylineLayer(polylines: [Polyline(points: routeSnap.data!, strokeWidth: 5, color: Colors.blueAccent)]),
               MarkerLayer(markers: [
-                Marker(point: LatLng(_lastPosition!.latitude, _lastPosition!.longitude), width: 48, height: 48, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF047857), size: 42)),
+                Marker(point: LatLng(_lastPosition!.latitude, _lastPosition!.longitude), width: 48, height: 48, child: const Icon(Icons.delivery_dining_rounded, color: Color(0xFF4E8A2B), size: 42)),
                 Marker(point: LatLng(lat, lng), width: 48, height: 48, child: const Icon(Icons.location_pin, color: Colors.green, size: 42)),
               ]),
             ],
@@ -4554,7 +4548,7 @@ class _CourierPortalState extends State<CourierPortal> {
                 etaSnap.data != null
                   ? 'الوقت التقديري للوصول إلى العميل: حوالي ${etaSnap.data} دقيقة'
                   : 'جارٍ حساب مدة الطريق إلى العميل...',
-                style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF123B2F)),
+                style: const TextStyle(fontWeight: FontWeight.w800, color: Color(0xFF1F3A17)),
               ),
             ),
           ),
@@ -4738,6 +4732,69 @@ class _AdminPortalState extends State<AdminPortal> {
     }
   }
 
+  Future<void> _quickReview(Map<String, dynamic> profile, String decision) async {
+    final label = decision == 'approved' ? 'اعتماد' : 'رفض';
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: Text('$label حساب ${profile['full_name'] ?? ''}؟'),
+      content: Text(decision == 'approved'
+        ? 'سيتمكن صاحب المطعم من إدارة مطعمه بعد الاعتماد.'
+        : 'لن يتمكن صاحب الحساب من الدخول إلى لوحة المطعم.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(label)),
+      ],
+    ));
+    if (ok != true) return;
+    try {
+      await SareeBackend.adminReviewUser(profile['id'].toString(), decision, '');
+      await _refresh();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(decision == 'approved' ? 'تم اعتماد الحساب' : 'تم رفض الحساب')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(SareeBackend.arabicError(e))));
+    }
+  }
+
+  Future<void> _toggleSuspended(Map<String, dynamic> profile) async {
+    final suspended = profile['is_blocked'] != true;
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: Text(suspended ? 'إيقاف الحساب مؤقتًا؟' : 'إعادة تفعيل الحساب؟'),
+      content: Text(suspended
+        ? 'سيُغلق المطعم أو الحساب حتى تعيد تفعيله. لن تُحذف أي بيانات.'
+        : 'سيعود الحساب للعمل حسب حالة اعتماده.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(suspended ? 'إيقاف مؤقت' : 'تفعيل')),
+      ],
+    ));
+    if (ok != true) return;
+    try {
+      await SareeBackend.adminSetAccountSuspended(profile['id'].toString(), suspended);
+      await _refresh();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(suspended ? 'تم إيقاف الحساب مؤقتًا' : 'تم تفعيل الحساب')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(SareeBackend.arabicError(e))));
+    }
+  }
+
+  Future<void> _deleteRestaurant(Map<String, dynamic> restaurant) async {
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => AlertDialog(
+      title: Text('حذف ${restaurant['name']}؟'),
+      content: const Text('سيُحذف المطعم وقائمته نهائيًا. إن كان له طلبات سابقة فلن يُحذف، وستحتاج إلى إيقافه مؤقتًا بدلاً من الحذف.'),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(style: FilledButton.styleFrom(backgroundColor: Colors.red), onPressed: () => Navigator.pop(ctx, true), child: const Text('حذف نهائي')),
+      ],
+    ));
+    if (ok != true) return;
+    try {
+      await SareeBackend.adminDeleteRestaurant(restaurant['id'].toString());
+      await _refresh();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم حذف المطعم')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(SareeBackend.arabicError(e))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
@@ -4753,7 +4810,7 @@ class _AdminPortalState extends State<AdminPortal> {
           final rows = snap.data ?? [];
           return ListView(padding: const EdgeInsets.all(14), children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              const Text('إدارة المطاعم', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+              const Text('إدارة المطاعم', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
               FilledButton.icon(onPressed: _createRestaurant, icon: const Icon(Icons.add), label: const Text('إضافة')),
             ]),
             const SizedBox(height: 8),
@@ -4763,7 +4820,7 @@ class _AdminPortalState extends State<AdminPortal> {
                 const CircleAvatar(backgroundColor: Color(0xFFE5F3EA), child: Icon(Icons.restaurant_rounded)),
                 const SizedBox(width: 10),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(r['name'].toString(), style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+                  Text(r['name'].toString(), style: const TextStyle(fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
                   Text(r['address']?.toString() ?? '', style: const TextStyle(color: Color(0xFF536B61), fontSize: 12)),
                 ])),
                 Switch(value: r['is_active'] == true, onChanged: (v) async {
@@ -4774,7 +4831,10 @@ class _AdminPortalState extends State<AdminPortal> {
               const Divider(),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('التوصيل: ${r['delivery_fee_yer']} ريال', style: const TextStyle(fontWeight: FontWeight.w700)),
-                TextButton.icon(onPressed: () => _assignManager(r['id'].toString()), icon: const Icon(Icons.person_add_alt_1), label: const Text('ربط مدير')),
+                Row(mainAxisSize: MainAxisSize.min, children: [
+                  TextButton.icon(onPressed: () => _assignManager(r['id'].toString()), icon: const Icon(Icons.person_add_alt_1), label: const Text('ربط مدير')),
+                  IconButton(tooltip: 'حذف المطعم', onPressed: () => _deleteRestaurant(r), icon: const Icon(Icons.delete_outline_rounded, color: Colors.red)),
+                ]),
               ]),
             ])))),
           ]);
@@ -4788,7 +4848,7 @@ class _AdminPortalState extends State<AdminPortal> {
           final profiles = snap.data ?? [];
           const labels = {'customer':'عميل','restaurant_owner':'صاحب مطعم','courier':'مندوب','admin':'مدير'};
           return ListView(padding: const EdgeInsets.all(14), children: [
-            const Text('الحسابات والصلاحيات', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF123B2F))),
+            const Text('الحسابات والصلاحيات', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: Color(0xFF1F3A17))),
             const SizedBox(height: 8),
             ...profiles.map((p) {
               final approvalLabels = {'approved': 'معتمد', 'pending': 'بانتظار اعتماد الإدارة', 'rejected': 'مرفوض'};
@@ -4796,12 +4856,27 @@ class _AdminPortalState extends State<AdminPortal> {
               return Card(child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.person_rounded)),
               title: Text(p['full_name']?.toString().isNotEmpty == true ? p['full_name'].toString() : 'مستخدم'),
-              subtitle: Text('${p['phone'] ?? 'لا يوجد هاتف'} • ${labels[p['role']] ?? p['role']} • $approvalLabel'),
+              subtitle: Text('${p['phone'] ?? 'لا يوجد هاتف'} • ${labels[p['role']] ?? p['role']} • $approvalLabel${p['is_blocked'] == true ? ' • موقوف' : ''}'),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (p['role'] == 'courier') IconButton(
                   tooltip: 'مراجعة إثباتات المندوب',
                   onPressed: () => _reviewCourierDocuments(p),
                   icon: const Icon(Icons.verified_user_outlined),
+                ),
+                if (p['role'] == 'restaurant_owner' && p['approval_status'] == 'pending') IconButton(
+                  tooltip: 'اعتماد صاحب المطعم',
+                  onPressed: () => _quickReview(p, 'approved'),
+                  icon: const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF4E8A2B)),
+                ),
+                if (p['role'] == 'restaurant_owner' && p['approval_status'] == 'pending') IconButton(
+                  tooltip: 'رفض الطلب',
+                  onPressed: () => _quickReview(p, 'rejected'),
+                  icon: const Icon(Icons.cancel_outlined, color: Colors.red),
+                ),
+                if (p['role'] != 'admin') IconButton(
+                  tooltip: p['is_blocked'] == true ? 'إعادة تفعيل الحساب' : 'إيقاف مؤقت',
+                  onPressed: () => _toggleSuspended(p),
+                  icon: Icon(p['is_blocked'] == true ? Icons.play_circle_outline_rounded : Icons.pause_circle_outline_rounded),
                 ),
                 IconButton(tooltip: 'تعديل الصلاحية', onPressed: () => _changeRole(p), icon: const Icon(Icons.manage_accounts_rounded)),
               ]),
@@ -4966,7 +5041,7 @@ class _CustomerFavoritesPageState extends State<CustomerFavoritesPage> {
         final rows = snap.data ?? [];
         if (rows.isEmpty) return const Center(child: Text('لم تضف مطاعم إلى المفضلة بعد'));
         return ListView(children: rows.map((r) => Card(child: ListTile(
-          leading: const Icon(Icons.favorite_rounded, color: Color(0xFF047857)),
+          leading: const Icon(Icons.favorite_rounded, color: Color(0xFF4E8A2B)),
           title: Text(r['name'].toString()),
           subtitle: Text(r['address']?.toString() ?? ''),
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => RestaurantMenuPage(restaurant: r))),
@@ -5108,7 +5183,7 @@ class AdminReportsPage extends StatelessWidget {
     },
   );
   Widget _reportCard(String label, String value, IconData icon) => Card(child: Padding(padding: const EdgeInsets.all(13), child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-    Icon(icon, color: const Color(0xFF047857)),
+    Icon(icon, color: const Color(0xFF4E8A2B)),
     Text(value, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w900)),
     Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF536B61))),
   ])));

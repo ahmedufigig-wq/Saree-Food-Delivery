@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 /// رموز الهوية البصرية ومظهر تطبيق سريع في مكان واحد.
 abstract final class SareeDesignSystem {
-  static const emerald = Color(0xFF047857);
-  static const deepGreen = Color(0xFF123B2F);
+  static const emerald = Color(0xFF4E8A2B); // أخضر زيتوني عشبي (اللون الأساسي)
+  static const deepGreen = Color(0xFF1F3A17);
+  static const nightOlive = Color(0xFF0B0F08); // نهاية التدرج الداكن للبانر والشاشة الافتتاحية
   static const cream = Color(0xFFFFF8E7);
   static const warmWhite = Color(0xFFFFFDF5);
   static const canary = Color(0xFFFFD60A);
@@ -49,7 +50,7 @@ abstract final class SareeDesignSystem {
       cardTheme: CardThemeData(
         color: warmWhite,
         elevation: 2,
-        shadowColor: Color(0x22065F46),
+        shadowColor: Color(0x222F5A1C),
         margin: const EdgeInsets.symmetric(vertical: 7, horizontal: 2),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -77,8 +78,8 @@ abstract final class SareeDesignSystem {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: canary,
-          foregroundColor: deepGreen,
+          backgroundColor: emerald,
+          foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: const TextStyle(
@@ -105,7 +106,7 @@ abstract final class SareeDesignSystem {
         surfaceTintColor: Colors.transparent,
       ),
       snackBarTheme: const SnackBarThemeData(
-        backgroundColor: Color(0xFF065F46),
+        backgroundColor: Color(0xFF2F5A1C),
         contentTextStyle: TextStyle(fontFamily: 'SareeArabic', color: cream),
         behavior: SnackBarBehavior.floating,
       ),
@@ -182,8 +183,8 @@ abstract final class SareeDesignSystem {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: canary,
-          foregroundColor: deepGreen,
+          backgroundColor: emerald,
+          foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(52),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           textStyle: const TextStyle(

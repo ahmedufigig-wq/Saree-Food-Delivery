@@ -573,6 +573,14 @@ class SareeBackend {
     return result;
   }
 
+  static Future<void> adminSetAccountSuspended(String id, bool suspended) async {
+    await client.rpc('admin_set_account_suspended', params: {'p_user_id': id, 'p_suspended': suspended});
+  }
+
+  static Future<void> adminDeleteRestaurant(String id) async {
+    await client.rpc('admin_delete_restaurant', params: {'p_restaurant_id': id});
+  }
+
   static Future<void> adminReviewUser(String id, String decision, String note) async {
     await client.rpc('admin_review_user', params: {
       'p_user_id': id, 'p_decision': decision, 'p_note': note.trim().isEmpty ? null : note.trim(),

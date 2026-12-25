@@ -12,19 +12,17 @@ class BrandMark extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+      padding: EdgeInsets.all(size * 0.08),
       decoration: BoxDecoration(
-        color: SareeDesignSystem.canary,
+        color: SareeDesignSystem.cream,
         borderRadius: BorderRadius.circular(size * 0.3),
-        border: Border.all(
-          color: SareeDesignSystem.cream.withValues(alpha: 0.9),
-          width: 1.2,
-        ),
+        border: Border.all(color: SareeDesignSystem.border, width: 1.2),
       ),
       alignment: Alignment.center,
-      child: Icon(
-        Icons.delivery_dining_rounded,
-        size: size * 0.72,
-        color: SareeDesignSystem.deepGreen,
+      child: Image.asset(
+        'assets/brand/saree_logo.png',
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
       ),
     );
   }
