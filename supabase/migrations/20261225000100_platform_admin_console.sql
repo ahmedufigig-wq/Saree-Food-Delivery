@@ -7,7 +7,7 @@ begin;
 -- 1) The single administrator email. Replace the placeholder before applying.
 create or replace function public.platform_admin_email()
 returns text language sql immutable set search_path = public
-as $$ select 'set-admin-email@invalid.local'::text $$;
+as $$ select 'ahmed2756785@gmail.com'::text $$;
 
 -- 2) Admin check now requires both the admin role and the configured mailbox.
 create or replace function public.is_admin()
