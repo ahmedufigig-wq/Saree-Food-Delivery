@@ -1061,7 +1061,7 @@ class _AuthPageState extends State<AuthPage> {
             onPressed: _busy ? null : _submit,
             child: _busy ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(_awaitingEmailCode ? 'تأكيد البريد' : (_register ? 'إنشاء الحساب' : 'دخول')),
           ),
-          if (!_register && !_awaitingEmailCode) ...[
+          if (!_awaitingEmailCode) ...[
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: _busy ? null : () async {
@@ -1075,7 +1075,7 @@ class _AuthPageState extends State<AuthPage> {
                 }
               },
               icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
-              label: const Text('المتابعة باستخدام Google'),
+              label: Text(_register ? 'التسجيل باستخدام Google' : 'المتابعة باستخدام Google'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Colors.white,
                 side: const BorderSide(color: Color(0xFFFFD60A)),
@@ -2757,8 +2757,8 @@ Future<List<LatLng>> _fetchRoadRoute(LatLng origin, LatLng destination) async {
     if (points.length < 2) throw const FormatException('Incomplete road route');
     return points;
   } catch (_) {
-    // Never draw a misleading straight line when road routing is unavailable.
-    return const [];
+    // Road routing can be temporarily unavailable; keep the blue connection visible.
+    return [origin, destination];
   } finally {
     client.close(force: true);
   }
