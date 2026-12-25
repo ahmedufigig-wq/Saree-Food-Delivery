@@ -4715,7 +4715,7 @@ class _AdminPortalState extends State<AdminPortal> {
   }
 
   Future<void> _changeRole(Map<String, dynamic> profile) async {
-    const roles = {'customer':'عميل','restaurant_owner':'صاحب مطعم','courier':'مندوب','admin':'مدير'};
+    const roles = {'customer':'عميل','restaurant_owner':'صاحب مطعم','courier':'مندوب'};
     String role = profile['role'].toString();
     final ok = await showDialog<bool>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, setLocal) => AlertDialog(
       title: Text('صلاحيات ${profile['full_name']}'),
@@ -4749,6 +4749,45 @@ class _AdminPortalState extends State<AdminPortal> {
       await SareeBackend.adminReviewUser(profile['id'].toString(), decision, '');
       await _refresh();
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(decision == 'approved' ? 'تم اعتماد الحساب' : 'تم رفض الحساب')));
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(SareeBackend.arabicError(e))));
+    }
+  }
+
+  Future<void> _approveRestaurantOwner(Map<String, dynamic> profile) async {
+    final restaurants = await SareeBackend.adminRestaurants();
+    if (!mounted) return;
+    if (restaurants.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('أضف مطعماً أولاً من تبويب المطاعم ثم اعتمد صاحبه.')));
+      return;
+    }
+    String selected = restaurants.first['id'].toString();
+    final ok = await showDialog<bool>(context: context, builder: (ctx) => StatefulBuilder(builder: (ctx, setLocal) => AlertDialog(
+      title: Text('اعتماد ${profile['full_name'] ?? 'صاحب المطعم'}'),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('اختر المطعم الذي يديره هذا الحساب. سيُربط به ويُفعّل فوراً.'),
+        const SizedBox(height: 12),
+        DropdownButtonFormField<String>(
+          value: selected,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'المطعم'),
+          items: restaurants.map((r) => DropdownMenuItem(value: r['id'].toString(), child: Text(r['name'].toString(), overflow: TextOverflow.ellipsis))).toList(),
+          onChanged: (v) { if (v != null) setLocal(() => selected = v); },
+        ),
+      ]),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('إلغاء')),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('اعتماد وربط')),
+      ],
+    )));
+    if (ok != true) return;
+    try {
+      final ownerId = profile['id'].toString();
+      await SareeBackend.adminReviewUser(ownerId, 'approved', '');
+      await SareeBackend.addRestaurantMember(selected, ownerId);
+      await SareeBackend.setRestaurantActive(selected, true);
+      await _refresh();
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('تم اعتماد الحساب وربطه بالمطعم وتفعيله')));
     } catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(SareeBackend.arabicError(e))));
     }
@@ -4865,7 +4904,7 @@ class _AdminPortalState extends State<AdminPortal> {
                 ),
                 if (p['role'] == 'restaurant_owner' && p['approval_status'] == 'pending') IconButton(
                   tooltip: 'اعتماد صاحب المطعم',
-                  onPressed: () => _quickReview(p, 'approved'),
+                  onPressed: () => _approveRestaurantOwner(p),
                   icon: const Icon(Icons.check_circle_outline_rounded, color: Color(0xFF4E8A2B)),
                 ),
                 if (p['role'] == 'restaurant_owner' && p['approval_status'] == 'pending') IconButton(
@@ -4878,7 +4917,7 @@ class _AdminPortalState extends State<AdminPortal> {
                   onPressed: () => _toggleSuspended(p),
                   icon: Icon(p['is_blocked'] == true ? Icons.play_circle_outline_rounded : Icons.pause_circle_outline_rounded),
                 ),
-                IconButton(tooltip: 'تعديل الصلاحية', onPressed: () => _changeRole(p), icon: const Icon(Icons.manage_accounts_rounded)),
+                if (p['role'] != 'admin') IconButton(tooltip: 'تعديل الصلاحية', onPressed: () => _changeRole(p), icon: const Icon(Icons.manage_accounts_rounded)),
               ]),
             ));
             }),
